@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Easy-Peasy | Бесплатный PDF — 100 фраз на английском</title>
+<meta name="description" content="Забирай бесплатно PDF '100 самых нужных фраз на английском' в Telegram-канале @izi_en">
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;800;900&family=Manrope:wght@400;500;600;700&display=swap');
+
+  :root {
+    --navy: #1A2B5F;
+    --navy-dark: #111D45;
+    --red: #C0392B;
+    --gold: #F0C040;
+    --gold-light: #FFE57A;
+    --white: #FFFFFF;
+    --blue-mid: #243580;
+    --tg-blue: #0088CC;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    min-height: 100vh;
+    background: var(--navy-dark);
+    font-family: 'Manrope', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+    position: relative;
+    color: var(--white);
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(240,192,64,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(240,192,64,0.04) 1px, transparent 1px);
+    background-size: 36px 36px;
+    animation: gridShift 25s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes gridShift {
+    0%   { background-position: 0 0; }
+    100% { background-position: 36px 36px; }
+  }
+
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(90px);
+    opacity: 0.16;
+    animation: float 8s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width: 320px; height: 320px; background: var(--red); top: -60px; right: -60px; animation-delay: 0s; }
+  .orb-2 { width: 280px; height: 280px; background: var(--gold); bottom: 10%; left: -40px; animation-delay: -4s; }
+  .orb-3 { width: 240px; height: 240px; background: var(--tg-blue); top: 40%; right: -40px; animation-delay: -2s; }
+  @keyframes float {
+    0%,100% { transform: translate(0,0) scale(1); }
+    50%      { transform: translate(20px,-20px) scale(1.08); }
+  }
+
+  .card {
+    position: relative;
+    z-index: 10;
+    width: min(440px, 100%);
+    background: linear-gradient(155deg, rgba(36,53,128,0.92), rgba(26,43,95,0.96));
+    border: 1px solid rgba(240,192,64,0.22);
+    border-radius: 28px;
+    padding: 32px 28px 28px;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 32px 80px rgba(0,0,0,0.5), inset 0 1px 0 rgba(240,192,64,0.18);
+    animation: cardIn 0.8s cubic-bezier(0.16,1,0.3,1) both;
+    margin-bottom: 16px;
+  }
+  @keyframes cardIn {
+    from { opacity:0; transform: translateY(20px); }
+    to   { opacity:1; transform: translateY(0); }
+  }
+
+  .header {
+    text-align: center;
+    margin-bottom: 24px;
+  }
+
+  .bigben-wrap {
+    display: inline-block;
+    margin-bottom: 12px;
+    animation: bobble 3s ease-in-out infinite;
+  }
+  @keyframes bobble {
+    0%,100% { transform: translateY(0); }
+    50%      { transform: translateY(-6px); }
+  }
+
+  .brand {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: 0.5px;
+    margin-bottom: 2px;
+  }
+  .brand-sub {
+    font-size: 13px;
+    color: rgba(200,208,232,0.7);
+  }
+
+  .offer {
+    background: linear-gradient(135deg, rgba(192,57,43,0.18), rgba(240,192,64,0.12));
+    border: 1px solid rgba(240,192,64,0.28);
+    border-radius: 20px;
+    padding: 22px 20px;
+    margin-bottom: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .offer::before {
+    content: 'FREE';
+    position: absolute;
+    top: 14px;
+    right: -24px;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    padding: 4px 28px;
+    transform: rotate(35deg);
+    box-shadow: 0 4px 12px rgba(192,57,43,0.4);
+  }
+
+  .offer-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    font-family: 'Unbounded', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    padding: 4px 10px;
+    border-radius: 99px;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+
+  .offer-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 20px;
+    font-weight: 800;
+    color: var(--white);
+    line-height: 1.25;
+    margin-bottom: 6px;
+  }
+  .offer-title em {
+    color: var(--gold);
+    font-style: normal;
+  }
+
+  .offer-pdf {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    line-height: 1.3;
+  }
+  .offer-pdf::before { content: '📕  '; }
+
+  .offer-features { list-style: none; margin-bottom: 4px; }
+  .offer-features li {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    padding: 4px 0 4px 22px;
+    position: relative;
+    line-height: 1.4;
+  }
+  .offer-features li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--gold);
+    font-weight: 800;
+  }
+
+  .btn-tg {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    width: 100%;
+    padding: 20px;
+    background: linear-gradient(135deg, #0099E6, #006FAB);
+    color: var(--white);
+    text-decoration: none;
+    border-radius: 18px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    border: none;
+    cursor: pointer;
+    transition: transform 0.15s, box-shadow 0.15s;
+    box-shadow: 0 8px 32px rgba(0,136,204,0.4);
+    animation: pulse 2.5s ease-in-out infinite;
+    margin-bottom: 10px;
+    text-align: left;
+  }
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 8px 32px rgba(0,136,204,0.4); }
+    50%      { box-shadow: 0 8px 48px rgba(0,136,204,0.7); }
+  }
+  .btn-tg:hover { transform: translateY(-2px); }
+  .btn-tg:active { transform: scale(0.98); }
+
+  .tg-icon {
+    width: 36px; height: 36px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .btn-text { flex: 1; line-height: 1.2; }
+  .btn-text small {
+    display: block;
+    font-family: 'Manrope', sans-serif;
+    font-size: 11px;
+    font-weight: 500;
+    opacity: 0.85;
+    margin-top: 3px;
+    letter-spacing: 0.3px;
+  }
+
+  .btn-handle {
+    text-align: center;
+    font-size: 12px;
+    color: rgba(200,208,232,0.5);
+    margin-bottom: 4px;
+  }
+  .btn-handle span { color: rgba(240,192,64,0.85); font-weight: 600; }
+
+  .instructions {
+    width: min(440px, 100%);
+    background: linear-gradient(155deg, rgba(192,57,43,0.12), rgba(36,53,128,0.4));
+    border: 1px solid rgba(240,192,64,0.22);
+    border-radius: 24px;
+    padding: 24px 22px;
+    z-index: 10;
+    position: relative;
+    backdrop-filter: blur(14px);
+  }
+
+  .instr-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .instr-icon {
+    width: 40px; height: 40px;
+    background: var(--gold);
+    color: var(--navy-dark);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    flex-shrink: 0;
+    font-weight: 900;
+  }
+  .instr-title {
+    font-family: 'Unbounded', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--gold);
+    line-height: 1.3;
+  }
+
+  .instr-intro {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.5;
+    margin-bottom: 18px;
+    padding-bottom: 16px;
+    border-bottom: 1px dashed rgba(240,192,64,0.2);
+  }
+  .instr-intro strong { color: var(--gold-light); }
+
+  .step {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    margin-bottom: 14px;
+  }
+  .step:last-child { margin-bottom: 0; }
+
+  .step-num {
+    width: 28px; height: 28px;
+    background: var(--red);
+    color: var(--white);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(192,57,43,0.4);
+  }
+  .step-body {
+    flex: 1;
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.55;
+    padding-top: 4px;
+  }
+  .step-body strong { color: var(--gold); font-weight: 700; }
+
+  .dots-icon {
+    display: inline-block;
+    background: rgba(240,192,64,0.18);
+    color: var(--gold);
+    padding: 1px 8px;
+    border-radius: 6px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin: 0 2px;
+    font-family: 'Unbounded', sans-serif;
+    font-size: 12px;
+  }
+
+  .footer {
+    margin-top: 18px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(200,208,232,0.4);
+    letter-spacing: 0.5px;
+    z-index: 10;
+    position: relative;
+  }
+  .footer span { color: rgba(240,192,64,0.6); }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="card">
+
+  <div class="header">
+    <div class="bigben-wrap">
+      <svg width="68" height="86" viewBox="0 0 64 80" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="20" y="28" width="24" height="34" rx="2" fill="#243580"/>
+        <rect x="22" y="18" width="20" height="12" rx="1" fill="#243580"/>
+        <polygon points="32,2 26,18 38,18" fill="#C0392B"/>
+        <circle cx="32" cy="28" r="7" fill="#F0C040"/>
+        <line x1="32" y1="28" x2="32" y2="23" stroke="#1A2B5F" stroke-width="1.5" stroke-linecap="round"/>
+        <line x1="32" y1="28" x2="36" y2="28" stroke="#1A2B5F" stroke-width="1.5" stroke-linecap="round"/>
+        <rect x="23" y="34" width="5" height="7" rx="1" fill="#F0C040" opacity="0.8"/>
+        <rect x="36" y="34" width="5" height="7" rx="1" fill="#F0C040" opacity="0.8"/>
+        <rect x="23" y="46" width="5" height="7" rx="1" fill="#F0C040" opacity="0.5"/>
+        <rect x="36" y="46" width="5" height="7" rx="1" fill="#F0C040" opacity="0.5"/>
+        <rect x="14" y="62" width="36" height="6" rx="2" fill="#243580"/>
+        <rect x="10" y="68" width="44" height="4" rx="2" fill="#1A2B5F"/>
+      </svg>
+    </div>
+    <div class="brand">EASY-PEASY</div>
+    <div class="brand-sub">Английский — это просто!</div>
+  </div>
+
+  <div class="offer">
+    <div class="offer-label">★ Подарок для подписчиков</div>
+    <div class="offer-title">Забирай <em>бесплатно</em> PDF-файл:</div>
+    <div class="offer-pdf">«100 самых нужных<br>фраз на английском»</div>
+    <ul class="offer-features">
+      <li>С транскрипцией русскими буквами</li>
+      <li>С переводом — учить просто</li>
+      <li>Уровень A1–A2 (с нуля)</li>
+      <li>Готов к печати или для телефона</li>
+    </ul>
+  </div>
+
+  <a class="btn-tg" href="https://t.me/izi_en" id="tgBtn">
+    <div class="tg-icon">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="white">
+        <path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.894 8.221l-1.97 9.28c-.145.658-.537.818-1.084.508l-3-2.21-1.447 1.394c-.16.16-.295.295-.605.295l.213-3.053 5.56-5.023c.242-.213-.054-.333-.373-.12L8.32 13.617l-2.96-.924c-.643-.204-.657-.643.136-.953l11.57-4.461c.537-.194 1.006.131.828.942z"/>
+      </svg>
+    </div>
+    <div class="btn-text">
+      Перейти в Telegram
+      <small>и забрать PDF бесплатно →</small>
+    </div>
+  </a>
+
+  <div class="btn-handle">канал · <span>@izi_en</span></div>
+
+</div>
+
+<div class="instructions">
+
+  <div class="instr-header">
+    <div class="instr-icon">!</div>
+    <div class="instr-title">Кнопка не работает?<br>Открой в браузере — это 5 секунд</div>
+  </div>
+
+  <p class="instr-intro">
+    TikTok иногда <strong>блокирует переходы</strong> в Telegram из своего внутреннего браузера.
+    Решается это легко — вот пошаговая инструкция:
+  </p>
+
+  <div class="step">
+    <div class="step-num">1</div>
+    <div class="step-body">
+      Найди <strong>три точки</strong> <span class="dots-icon">⋯</span> или <span class="dots-icon">⋮</span> в правом верхнем углу экрана
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">2</div>
+    <div class="step-body">
+      В появившемся меню выбери пункт <strong>«Открыть в браузере»</strong> (Open in browser)
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">3</div>
+    <div class="step-body">
+      Эта же страница откроется в Chrome или Safari — там <strong>нажми синюю кнопку</strong> ещё раз
+    </div>
+  </div>
+
+  <div class="step">
+    <div class="step-num">4</div>
+    <div class="step-body">
+      Готово! Telegram откроется, <strong>подписывайся на канал</strong> и забирай свой PDF 📕
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">
+  © Easy-Peasy · <span>@izi_en</span> · Английский — это проще, чем кажется
+</div>
+
+<script>
+  // ── Автоматическая попытка открыть Telegram ──
+  // Срабатывает сразу при загрузке страницы.
+  // Если приложение Telegram установлено — оно откроется через tg:// схему,
+  // обходя блокировку встроенного браузера TikTok.
+  // Если не открылось — пользователь остаётся на странице с оффером и инструкцией.
+
+  function openTelegram() {
+    window.location.href = 'tg://resolve?domain=izi_en';
+  }
+
+  // Запускаем редирект сразу после загрузки
+  window.addEventListener('load', function() {
+    setTimeout(openTelegram, 400); // небольшая задержка чтобы страница успела отрисоваться
+  });
+
+  // Обработчик клика по кнопке (на случай если автопереход не сработал)
+  document.getElementById('tgBtn').addEventListener('click', function(e) {
+    e.preventDefault();
+    // Сначала пробуем открыть приложение
+    window.location.href = 'tg://resolve?domain=izi_en';
+    // Через 600мс если приложение не открылось — открываем веб-версию
+    setTimeout(function() {
+      window.location.href = 'https://t.me/izi_en';
+    }, 600);
+  });
+</script>
+
+</body>
+</html>
